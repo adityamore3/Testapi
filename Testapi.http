@@ -1,0 +1,79 @@
+@Testapi_HostAddress = https://localhost:5019
+@jwtToken = 
+
+### =====================
+### LOGIN (Get JWT Token)
+### =====================
+POST {{Testapi_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "username": "manager",
+  "password": "password123"
+}
+
+### =====================
+### EMPLOYEE CRUD
+### =====================
+
+### Get All Employees (Open)
+GET {{Testapi_HostAddress}}/api/Employee
+Accept: application/json
+
+### Get Employee by ID (Open)
+GET {{Testapi_HostAddress}}/api/Employee/1
+Accept: application/json
+
+### Create Employee 1 (Requires Auth)
+POST {{Testapi_HostAddress}}/api/Employee
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@test.com",
+  "department": "HR",
+  "dateOfJoining": "2023-01-01"
+}
+
+### Create Employee 2 (Requires Auth)
+POST {{Testapi_HostAddress}}/api/Employee
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@test.com",
+  "department": "Finance",
+  "dateOfJoining": "2023-02-15"
+}
+
+### Create Employee 3 (Requires Auth)
+POST {{Testapi_HostAddress}}/api/Employee
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "name": "Bob Johnson",
+  "email": "bob.johnson@test.com",
+  "department": "IT",
+  "dateOfJoining": "2023-03-10"
+}
+
+### Update Employee (Requires Auth)
+PUT {{Testapi_HostAddress}}/api/Employee/1
+Authorization: Bearer {{jwtToken}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "John Doe Updated",
+  "email": "john.doe@test.com",
+  "department": "IT",
+  "dateOfJoining": "2023-01-01"
+}
+
+### Delete Employee (Requires Auth)
+DELETE {{Testapi_HostAddress}}/api/Employee/3
+Authorization: Bearer {{jwtToken}}
+Accept: application/json
